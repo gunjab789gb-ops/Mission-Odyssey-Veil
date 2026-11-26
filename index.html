@@ -1,0 +1,232 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="dark" />
+    <title>Mission Odyssey</title>
+    <meta name="description" content="Year 2092. NASA Mission Odyssey — an interactive, scroll-led story through a wormhole." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&display=swap" rel="stylesheet" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="preload" href="/assets/sky-atlas.jpg" as="image" />
+  </head>
+  <body>
+    <a class="skip-link" href="#story-text">Skip to story text</a>
+
+    <!-- Immersive world: canvas/WebGL only, hidden from assistive tech. -->
+    <main id="stage" aria-label="Mission Odyssey">
+      <div class="world" aria-hidden="true">
+        <canvas id="sky"></canvas>
+        <canvas id="lens"></canvas>
+        <canvas id="flight"></canvas>
+        <canvas id="world"></canvas>
+        <div class="world-fallback" id="world-fallback" hidden></div>
+        <div class="entry-flash" id="entry-flash"></div>
+        <canvas id="glass"></canvas>
+      </div>
+
+      <!-- 1. Title: visual-only approach. No narrative paragraphs here. -->
+      <!-- Lines are typed in like a typewriter (src/ui/typewriter.ts); the real text stays in the
+           DOM for screen readers and selection, the typed overlay is visual only. -->
+      <header class="title" id="title">
+        <div class="title__group">
+          <p class="title__label" data-type="label" id="title-year">Year 2092</p>
+          <h1 class="title__value" data-type="value" id="title-mission">NASA Mission: Odyssey Veil</h1>
+        </div>
+        <dl class="title__facts">
+          <div class="title__group">
+            <dt class="title__label" data-type="label" id="title-ship-label">Spaceship</dt>
+            <dd class="title__value" data-type="value" id="title-ship">ISV Asteria</dd>
+          </div>
+          <div class="title__group">
+            <dt class="title__label" data-type="label" id="title-wormhole-label">Wormhole</dt>
+            <dd class="title__value" data-type="value" id="title-wormhole">The Veil</dd>
+          </div>
+        </dl>
+        <button type="button" class="pill title__explore" id="explore" hidden>Explore Story</button>
+      </header>
+
+      <!-- 2–3. Story card + volunteer (revealed only by Explore Story). -->
+      <section class="card glass story" id="story" hidden aria-labelledby="story-heading" data-ui>
+        <div class="card__scroll">
+          <h2 class="card__headline" id="story-heading" tabindex="-1"></h2>
+          <div class="card__body" id="story-body"></div>
+          <form class="volunteer" id="volunteer" novalidate>
+            <label class="volunteer__label" for="volunteer-name"></label>
+            <input class="volunteer__input" id="volunteer-name" name="name" type="text" autocomplete="given-name"
+                   maxlength="40" spellcheck="false" aria-describedby="volunteer-hint" />
+            <p class="volunteer__hint" id="volunteer-hint"></p>
+            <div class="volunteer__actions">
+              <button type="submit" class="pill pill--primary" id="volunteer-submit"></button>
+              <button type="button" class="pill pill--ghost" id="volunteer-skip"></button>
+            </div>
+          </form>
+        </div>
+      </section>
+
+      <!-- Welcome + radio signal: degrade and disappear during the crossing. -->
+      <section class="card glass welcome" id="welcome" hidden aria-labelledby="welcome-heading" data-ui>
+        <h2 class="card__headline welcome__headline" id="welcome-heading" tabindex="-1" data-signal-text></h2>
+        <p class="card__body-text" id="welcome-body" data-signal-text></p>
+      </section>
+
+      <aside class="glass radio" id="radio" hidden aria-label="Radio link" data-ui>
+        <div class="radio__head">
+          <span class="radio__dot" aria-hidden="true"></span>
+          <span class="radio__channel" id="radio-channel" data-signal-text></span>
+          <span class="radio__strength" id="radio-strength"></span>
+        </div>
+        <canvas class="radio__wave" id="radio-wave" aria-hidden="true"></canvas>
+        <p class="radio__line" id="radio-line" data-signal-text></p>
+      </aside>
+
+      <!-- Arrival copy after the crossing. -->
+      <section class="arrival" id="arrival" hidden aria-live="polite">
+        <p id="arrival-lines"></p>
+      </section>
+
+      <!-- 5. Galaxy destinations: HTML markers positioned over the canvas galaxy. -->
+      <nav class="destinations" id="destinations" aria-labelledby="dest-prompt" hidden data-ui>
+        <p class="destinations__prompt" id="dest-prompt">
+          <span id="dest-prompt-title"></span>
+          <small id="dest-prompt-hint"></small>
+        </p>
+      </nav>
+      <svg class="connector" id="connector" aria-hidden="true"><line x1="0" y1="0" x2="0" y2="0" /><circle r="3" /></svg>
+      <section class="glass dest-card" id="dest-card" hidden data-ui aria-labelledby="dest-card-name">
+        <p class="badge" data-dest-badge></p>
+        <h2 class="dest-card__name" id="dest-card-name" data-dest-name></h2>
+        <p class="dest-card__distance" data-dest-distance></p>
+        <p class="dest-card__desc" data-dest-desc></p>
+        <button type="button" class="pill pill--primary pill--small" data-dest-chart></button>
+      </section>
+
+      <dialog class="glass naming" id="naming" aria-labelledby="naming-title">
+        <form class="naming__form" method="dialog">
+          <p class="badge" data-naming-dest></p>
+          <h2 class="card__headline naming__title" id="naming-title" data-naming-title></h2>
+          <p class="naming__intro" data-naming-intro></p>
+          <label class="volunteer__label" for="naming-input" data-naming-label></label>
+          <input class="volunteer__input" id="naming-input" type="text" maxlength="40" autocomplete="off" spellcheck="false" aria-describedby="naming-hint" />
+          <p class="volunteer__hint" id="naming-hint" data-naming-hint></p>
+          <div class="volunteer__actions">
+            <button type="submit" class="pill pill--primary" data-naming-begin></button>
+            <button type="button" class="pill pill--ghost" data-naming-cancel></button>
+          </div>
+        </form>
+      </dialog>
+
+      <!-- Approach into the chosen system. -->
+      <section class="approach" id="approach" hidden aria-live="polite">
+        <p class="approach__title" id="approach-title"></p>
+        <p class="approach__sub" id="approach-sub"></p>
+        <button type="button" class="pill pill--ghost pill--small" id="approach-back" hidden data-ui></button>
+      </section>
+
+      <!-- 6. Solar system + landing (Three.js world). -->
+      <section class="glass system-card" id="system-card" hidden aria-labelledby="system-title" data-ui>
+        <p class="badge" id="system-badge"></p>
+        <h2 class="system-card__title" id="system-title"></h2>
+        <ul class="system-card__facts" id="system-facts"></ul>
+        <button type="button" class="pill pill--ghost pill--small" id="system-back"></button>
+      </section>
+      <div class="planet-label" id="planet-label" hidden aria-hidden="true">
+        <span class="planet-label__ring"></span>
+        <span class="planet-label__text" id="planet-label-text"></span>
+      </div>
+      <div class="look" id="look" hidden data-ui>
+        <button type="button" class="control look__btn" id="look-left"><span aria-hidden="true">←</span><span class="sr-only" id="look-left-label"></span></button>
+        <p class="look__hint" id="look-hint"></p>
+        <button type="button" class="control look__btn" id="look-right"><span aria-hidden="true">→</span><span class="sr-only" id="look-right-label"></span></button>
+      </div>
+      <p class="world-caption" id="world-caption" hidden aria-live="polite"></p>
+      <section class="glass landing" id="landing" hidden aria-label="Landing" data-ui>
+        <div id="landing-body"></div>
+      </section>
+
+      <!-- 7. Robot encounter, clearing and community. -->
+      <section class="glass beat" id="beat" hidden aria-live="polite" data-ui>
+        <div id="beat-body"></div>
+      </section>
+      <nav class="robots" id="robots" hidden aria-labelledby="robots-title" data-ui>
+        <p class="robots__prompt"><span id="robots-title"></span><small id="robots-hint"></small></p>
+        <ul class="robots__list" id="robots-list"></ul>
+      </nav>
+      <!-- Inside a shelter: speech bubbles over the robots (visual; the card describes the scene). -->
+      <div class="speech-bubble" id="speech-bubble" hidden aria-hidden="true"></div>
+      <div class="scene-fade" id="scene-fade" aria-hidden="true"></div>
+      <div class="robot-chip" id="robot-chip" hidden aria-hidden="true">
+        <strong id="robot-chip-type"></strong>
+        <span id="robot-chip-activity"></span>
+      </div>
+      <section class="glass robot-card" id="robot-card" hidden aria-labelledby="robot-card-type" data-ui>
+        <p class="badge" id="robot-card-badge"></p>
+        <h2 class="robot-card__type" id="robot-card-type" tabindex="-1"></h2>
+        <p class="robot-card__activity" id="robot-card-activity"></p>
+        <dl class="robot-card__facts" id="robot-card-facts"></dl>
+        <div class="robot-card__actions">
+          <button type="button" class="pill pill--primary pill--small" id="robot-record-open"></button>
+          <button type="button" class="pill pill--ghost pill--small" id="robot-back"></button>
+        </div>
+      </section>
+      <dialog class="glass record" id="record" aria-labelledby="record-title">
+        <div class="record__head">
+          <p class="badge" id="record-badge"></p>
+          <button type="button" class="control record__close" id="record-close"><span aria-hidden="true">✕</span><span class="sr-only" id="record-close-label"></span></button>
+        </div>
+        <h2 class="record__title" id="record-title"></h2>
+        <figure class="record__portrait">
+          <img id="record-img" alt="" width="320" height="320" hidden />
+          <div class="record__img-placeholder" id="record-img-placeholder"></div>
+          <figcaption id="record-img-caption"></figcaption>
+        </figure>
+        <dl class="record__fields" id="record-fields"></dl>
+        <p class="record__notes"><span id="record-notes-label"></span> <span id="record-notes"></span></p>
+      </dialog>
+
+      <!-- Scroll cue (also a keyboard/touch button that advances one step). -->
+      <button type="button" class="cue" id="cue" data-ui>
+        <span class="cue__mouse" aria-hidden="true">
+          <img class="cue__mouse-body" src="/assets/icons/mouse-body.svg" width="37.9167" height="60.0833" alt="" />
+          <img class="cue__mouse-wheel" src="/assets/icons/mouse-wheel.svg" width="1.5" height="11" alt="" />
+        </span>
+        <span class="cue__label" id="cue-label">Scroll to approach</span>
+        <span class="cue__arrow" aria-hidden="true"></span>
+      </button>
+
+      <!-- Controls -->
+      <div class="controls" data-ui>
+        <!-- Sound starts enabled; browsers may hold it until the first interaction (explained in #sound-note). -->
+        <p class="sound-note" id="sound-note" role="status" hidden></p>
+        <button type="button" class="control control--sound" id="sound-toggle" aria-pressed="false" hidden>
+          <svg class="control__icon" viewBox="0 0 20 20" aria-hidden="true" focusable="false">
+            <path class="icon-speaker" d="M3 7.5h3l4-3.5v12l-4-3.5H3z" />
+            <path class="icon-waves" d="M13 7.2a4 4 0 0 1 0 5.6M15.3 5a7 7 0 0 1 0 10" />
+            <path class="icon-slash" d="M13 7.5l5 5M18 7.5l-5 5" />
+          </svg>
+          <span>Mute sound</span>
+        </button>
+        <button type="button" class="control" id="motion-toggle" aria-pressed="false">Reduce motion</button>
+      </div>
+
+      <!-- Accessible announcements (signal loss is never conveyed by visuals or sound alone). -->
+      <p class="sr-only" id="announcer" aria-live="assertive"></p>
+
+      <!-- Loading / error state for the rendering layer. -->
+      <p class="status" id="status" role="status"></p>
+    </main>
+
+    <!-- Scroll length (set by the experience state). -->
+    <div id="scroller" aria-hidden="true"></div>
+
+    <noscript>
+      <div class="noscript card">
+        <p>Year 2092 — NASA Mission: Odyssey Veil</p>
+        <p>This interactive story needs JavaScript for its scenes. Twenty years ago, NASA sent AI explorers through the first wormhole ever found. None came back.</p>
+      </div>
+    </noscript>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

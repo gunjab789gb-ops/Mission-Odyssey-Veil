@@ -1,0 +1,133 @@
+{
+  "schemaVersion": 1,
+  "contractId": "vgpu-examples/v1",
+  "revision": "af8ab2106af8d33b5f10e60b588a0ae5fb0b02de761800e82b85bf82726a3bc4",
+  "id": "liquid-layout",
+  "title": "Liquid Layout",
+  "description": "Drag to reorder, shuffle and filter eight DOM cards with Motion while vgpu renders them as refracting glass that merges wherever cards meet.",
+  "tags": [
+    "motion",
+    "liquid",
+    "refraction",
+    "layout",
+    "drag",
+    "glass",
+    "sdf",
+    "chromatic-aberration",
+    "bloom",
+    "hdr",
+    "post-processing",
+    "animation"
+  ],
+  "capabilities": [
+    "webgpu",
+    "fragment-shader",
+    "multi-pass",
+    "instanced-rendering",
+    "render-targets",
+    "hdr",
+    "textures",
+    "external-ticker",
+    "dom-overlay",
+    "pointer-input",
+    "controls",
+    "select-control",
+    "checkbox-controls",
+    "responsive-canvas",
+    "continuous-rendering"
+  ],
+  "aggregateSha256": "9116d1d0ce800f60a3fe6dbe889e047ce39f0e80dacd923a81234f3b92c11bc8",
+  "files": [
+    {
+      "path": "index.tsx",
+      "contentType": "text/typescript",
+      "size": 963,
+      "sha256": "26890577fd3395478b92ca4be7a31e183712f58ed6b77c14c357bba27552b16a",
+      "url": "https://vgpu.sh/api/examples/v1/revisions/af8ab2106af8d33b5f10e60b588a0ae5fb0b02de761800e82b85bf82726a3bc4/examples/liquid-layout/files/index.tsx.raw"
+    },
+    {
+      "path": "liquid-cards.tsx",
+      "contentType": "text/typescript",
+      "size": 23614,
+      "sha256": "0162a3e03d7bbc0b2a1b669fbe0185f3fe17804c04111ee12d3e97450f5e6695",
+      "url": "https://vgpu.sh/api/examples/v1/revisions/af8ab2106af8d33b5f10e60b588a0ae5fb0b02de761800e82b85bf82726a3bc4/examples/liquid-layout/files/liquid-cards.tsx.raw"
+    },
+    {
+      "path": "layout-store.ts",
+      "contentType": "text/typescript",
+      "size": 10948,
+      "sha256": "9e45ddadf0ced8b85d6706154997e9582429a1fc370122062997db5fe563c224",
+      "url": "https://vgpu.sh/api/examples/v1/revisions/af8ab2106af8d33b5f10e60b588a0ae5fb0b02de761800e82b85bf82726a3bc4/examples/liquid-layout/files/layout-store.ts.raw"
+    },
+    {
+      "path": "cards.ts",
+      "contentType": "text/typescript",
+      "size": 3801,
+      "sha256": "136aa1943199f23ffd12e45c62a970f580fd9f5702ffefe9e19d105b84fa0e99",
+      "url": "https://vgpu.sh/api/examples/v1/revisions/af8ab2106af8d33b5f10e60b588a0ae5fb0b02de761800e82b85bf82726a3bc4/examples/liquid-layout/files/cards.ts.raw"
+    },
+    {
+      "path": "renderer.ts",
+      "contentType": "text/typescript",
+      "size": 14628,
+      "sha256": "78f4afc83ad19a09ad76418ed1bcc927470ba4602057d96988ed571b92351bd0",
+      "url": "https://vgpu.sh/api/examples/v1/revisions/af8ab2106af8d33b5f10e60b588a0ae5fb0b02de761800e82b85bf82726a3bc4/examples/liquid-layout/files/renderer.ts.raw"
+    },
+    {
+      "path": "liquid-dynamics.ts",
+      "contentType": "text/typescript",
+      "size": 21466,
+      "sha256": "1878b4399c036f0e91512f9f98feca15983f2adb0e9a41bef2a46a97b2b410a5",
+      "url": "https://vgpu.sh/api/examples/v1/revisions/af8ab2106af8d33b5f10e60b588a0ae5fb0b02de761800e82b85bf82726a3bc4/examples/liquid-layout/files/liquid-dynamics.ts.raw"
+    },
+    {
+      "path": "liquid-pipeline.ts",
+      "contentType": "text/typescript",
+      "size": 9461,
+      "sha256": "30f27f5996959bbeb1f6ba8397947189b8e7be70392c501d6b36fc83f5f06d88",
+      "url": "https://vgpu.sh/api/examples/v1/revisions/af8ab2106af8d33b5f10e60b588a0ae5fb0b02de761800e82b85bf82726a3bc4/examples/liquid-layout/files/liquid-pipeline.ts.raw"
+    },
+    {
+      "path": "backdrop.wgsl",
+      "contentType": "text/wgsl",
+      "size": 3619,
+      "sha256": "19f6b01eafd201ccb9abc1f8bf22c98bb69b829c1af800200c7d11eaa7435458",
+      "url": "https://vgpu.sh/api/examples/v1/revisions/af8ab2106af8d33b5f10e60b588a0ae5fb0b02de761800e82b85bf82726a3bc4/examples/liquid-layout/files/backdrop.wgsl.raw"
+    },
+    {
+      "path": "field.wgsl",
+      "contentType": "text/wgsl",
+      "size": 4151,
+      "sha256": "6892a43bef6c00e9eba497aad0e504e9863cb7c1b918cb18651e533d408931dc",
+      "url": "https://vgpu.sh/api/examples/v1/revisions/af8ab2106af8d33b5f10e60b588a0ae5fb0b02de761800e82b85bf82726a3bc4/examples/liquid-layout/files/field.wgsl.raw"
+    },
+    {
+      "path": "shade.wgsl",
+      "contentType": "text/wgsl",
+      "size": 11977,
+      "sha256": "953133d3918adb82c289b974f1acae05536cc44108da7e9a11fcf28f284922fe",
+      "url": "https://vgpu.sh/api/examples/v1/revisions/af8ab2106af8d33b5f10e60b588a0ae5fb0b02de761800e82b85bf82726a3bc4/examples/liquid-layout/files/shade.wgsl.raw"
+    },
+    {
+      "path": "bright.wgsl",
+      "contentType": "text/wgsl",
+      "size": 1133,
+      "sha256": "dac5ba701e2285f51b042bffcce1cd506470d93ad80c6358aa98574517185b50",
+      "url": "https://vgpu.sh/api/examples/v1/revisions/af8ab2106af8d33b5f10e60b588a0ae5fb0b02de761800e82b85bf82726a3bc4/examples/liquid-layout/files/bright.wgsl.raw"
+    },
+    {
+      "path": "blur.wgsl",
+      "contentType": "text/wgsl",
+      "size": 902,
+      "sha256": "f8972454ac0a2cf8a1e8d00ddafee113fabec1aad01c115905686d6c0a13bb34",
+      "url": "https://vgpu.sh/api/examples/v1/revisions/af8ab2106af8d33b5f10e60b588a0ae5fb0b02de761800e82b85bf82726a3bc4/examples/liquid-layout/files/blur.wgsl.raw"
+    },
+    {
+      "path": "composite.wgsl",
+      "contentType": "text/wgsl",
+      "size": 1345,
+      "sha256": "9e14629633c64f2f3d255517be3be6f49b699282cdea5f391446adc174a9c15e",
+      "url": "https://vgpu.sh/api/examples/v1/revisions/af8ab2106af8d33b5f10e60b588a0ae5fb0b02de761800e82b85bf82726a3bc4/examples/liquid-layout/files/composite.wgsl.raw"
+    }
+  ]
+}
